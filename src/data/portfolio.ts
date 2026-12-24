@@ -8,6 +8,11 @@ export interface Project {
   image: string;
   duration: string;
   highlights: string[];
+  learnings?: string[]; // "What I Learned" bullet points
+  demo?: { src: string; caption: string }; // Featured video shown at the top of the project page (muted, looping)
+  figures?: { src: string; caption: string }[]; // Full-width graphs, photos or videos
+  figuresTitle?: string; // Heading for the figures section (default: "Results")
+  captions?: Record<string, string>; // Optional gallery captions, keyed by image/video path
   images?: string[]; // Array of project images to display
   videos?: string[]; // Array of project videos to display
   pdfs?: string[]; // Array of project PDF documents to display
@@ -18,6 +23,7 @@ export interface Experience {
   id: string;
   company: string;
   position: string;
+  employmentType?: 'Full-time' | 'Part-time'; // Shown next to the company name
   duration: string;
   location: string;
   description: string[];
@@ -48,20 +54,67 @@ export interface Skill {
 export const projects: Project[] = [
   {
     id: '1',
-    title: '6-axis Robotic Arm',
-    description: 'Designed and developed a 6-DOF robotic arm with precision control for manufacturing applications.',
-    detailedDescription: 'The purpose of the 6-axis robotic arm was to test the limits and understanding of automated manufacturing. Created the physical structures and gears using SolidWorks. Used the CAD files to 3D print and manufacture the parts. Finally, I used Arduino software and hardware to control the arm remotely. This project tested my design, CAD, circuitry, and software skills.',
-    technologies: ['SolidWorks', 'MATLAB', 'Arduino', 'C++', 'PID Control'],
+    title: 'Teleoperated 6-Axis Robotic Arms',
+    description: 'A leader arm wirelessly controls a rail-mounted follower arm in real time, so an operator can harvest and tend plants remotely.',
+    detailedDescription: 'Cities have room to grow food, but not always someone nearby to look after the plants. For UC Berkeley\'s ME102B (Mechatronics), our team of four built a pair of robotic arms that lets a person do that work remotely. The operator moves a leader arm by hand, and a follower arm copies the motion wirelessly with a delay of about 0.1 seconds. The long-term goal is to train the system to do these tasks on its own.\n\n• Arms: each arm has six servo motors, giving the follower five degrees of freedom plus a gripper. The structure is 3D printed in PETG, and an ambidextrous trigger on the leader arm opens and closes the gripper.\n\n• Wireless control: an ESP32 on the leader arm reads all six joint positions and sends them over ESP-NOW about every 40 ms to a second ESP32, which drives the follower. If the signal drops for half a second, the follower stops tracking and releases its servos.\n\n• Linear rail: the follower rides on a two-foot rail, so it can work along a row of plants. A 12 V brushed DC motor turns a lead screw through a pair of 60-tooth gears, and the operator moves the carriage left or right with buttons.\n\n• Homing and safety: a homing button finds both ends of the rail using limit switches. After that, closed-loop control uses the motor encoder to move the carriage to position, and hitting a limit switch stops the motor.\n\nThe finished system can pull carrots out of a pot, grip plant stems, and travel along the rail between tasks.',
+    technologies: ['SolidWorks', 'ESP32', 'C++', 'Arduino', 'ESP-NOW Wireless', 'Closed-Loop Control', 'Mechatronics', '3D Printing', 'Circuit Design'],
     category: 'design',
-    image: '/projects/robotic-arm.jpg',
+    image: '/projects/robotic-arm/leader-arm-labeled.jpg',
     duration: '6 months',
     highlights: [
-      'Achieved ±0.1mm positioning accuracy',
-      'Reduced manufacturing time by 30%',
-      'Implemented advanced control algorithms',
-      'Cost-effective solution under $5000'
+      'Achieved wireless leader-follower control with a delay of about 0.1 seconds',
+      'Harvested carrots from a pot by remote control, using a trigger-operated gripper',
+      'Extended the arm\'s reach with a two-foot motorized rail that homes itself using limit switches',
+      'Sized the rail drive for a fully extended arm carrying a vegetable, with a calculated safety factor of 3.2 on motor torque',
+      'Built in protection for lost signal, homing timeouts, and end-of-rail contact'
     ],
-    link: 'https://github.com/example/robotic-arm'
+    learnings: [
+      'Integrate early. We spent too long perfecting separate subsystems and hoping they would come together at the end. Next time I would test the whole system much sooner.',
+      'Design for where the loads go. Thrust bearings and a clamping collar carry the lead screw\'s axial load, so it never reaches the motor shaft.',
+      'Plan for failure in the code. A robot that moves on remote commands needs to know what to do when the signal drops, homing fails, or it reaches the end of its travel.',
+      'Regular work sessions keep a project moving. Meeting every week, even with nothing due, kept our momentum up and let us learn from each other\'s strengths.'
+    ],
+    demo: {
+      src: '/projects/robotic-arm/demo-highlights.mp4',
+      caption: 'The operator (left) moves the leader arm, and the follower arm copies the motion to pull carrots from a pot. The clip also shows the arm on its rail and the gears that drive it.'
+    },
+    figuresTitle: 'How It Works',
+    figures: [
+      {
+        src: '/projects/robotic-arm/leader-arm-labeled.jpg',
+        caption: 'Leader arm. The operator holds the handle and moves the arm, and the trigger controls the follower\'s gripper.'
+      },
+      {
+        src: '/projects/robotic-arm/follower-arm-and-rail-drive.jpg',
+        caption: 'Left: the follower arm on its rail. Right: the rail drive, where a DC motor turns the lead screw through two 60-tooth gears.'
+      },
+      {
+        src: '/projects/robotic-arm/cad-full-rail.jpg',
+        caption: 'CAD model of the follower arm and full rail assembly.'
+      },
+      {
+        src: '/projects/robotic-arm/follower-circuit.png',
+        caption: 'Follower circuit. One ESP32 receives the wireless commands and controls six servos, the rail motor, and the limit switches.'
+      },
+      {
+        src: '/projects/robotic-arm/state-diagram.png',
+        caption: 'State diagram. The rail only moves after homing succeeds, and hitting a limit switch means it must be homed again.'
+      },
+      {
+        src: '/projects/robotic-arm/full-demo.mp4',
+        caption: 'Full 3-minute demo video.'
+      }
+    ],
+    images: [
+      '/projects/robotic-arm/cad-gear-motor.jpg',
+      '/projects/robotic-arm/cad-arm-adapter.jpg',
+      '/projects/robotic-arm/leader-circuit.png'
+    ],
+    captions: {
+      '/projects/robotic-arm/cad-gear-motor.jpg': 'CAD: gears and motor',
+      '/projects/robotic-arm/cad-arm-adapter.jpg': 'CAD: rail-to-arm adapter',
+      '/projects/robotic-arm/leader-circuit.png': 'Leader arm circuit'
+    }
   },
   {
     id: '2',
@@ -278,6 +331,99 @@ export const projects: Project[] = [
     image: '',
     duration: '',
     highlights: []
+  },
+  {
+    id: '12',
+    title: 'Validation of a Peristaltic Pump',
+    description: 'Measured how the flow rate of a low-cost 12 V peristaltic pump changes with fluid viscosity and 12 days of continuous use.',
+    detailedDescription: 'Low-cost peristaltic pumps usually have no flow sensor, so if the output drifts, the pump keeps running and the user can get the wrong volume without knowing. For a pump that doses a reagent or feeds a cell culture, that changes the experiment. Our four-person team tested how far a 12 V dosing pump (rated 0 to 100 mL/min) can be trusted over time, for UC Berkeley\'s ME103: Measurement and Instrumentation.\n\nWe asked three questions: how does flow rate depend on the fluid, how much does it change after 12 days of use, and is that change larger than the normal run-to-run variation?\n\n• Pumped water, a 50% glycerol-water mix, and pure glycerol onto a 0.001 g resolution balance for 60 seconds per run. We filmed the display, read the mass every 5 seconds, and took the slope of a linear fit as the flow rate.\n\n• Recorded 29 runs across Day 0 and Day 12, with the pump running nonstop on water in between, then compared the two days using Welch t-tests and 95% confidence intervals.\n\n• Ran 33 follow-up tests comparing the used pump with an unused pump of the same model and a new tube, using water and olive oil, plus 3D-printed inlet tips that blocked 50% and 75% of the tube diameter.\n\nAll three fluids flowed more slowly on Day 12. Water and the 50% mix dropped by 5% to 7%, while glycerol dropped by 37.9%. Since we tested one pump on two days, we cannot say whether the tube, the motor, or a change in setup caused the drop. The next step is to swap tubes between the two pumps while filming the rotor, which would separate a slower motor from a worn tube.\n\nMy role: I prepared the glycerol and 50% glycerol fluids, ran pump tests, planned the back-pressure experiments and consulted course staff on the test plan, defined the figure plan for the paper, researched and checked the literature, sourced the pump displacement model used in our analysis, and organized team meetings.',
+    technologies: ['Experimental Design', 'Fluid Mechanics', 'Statistical Analysis', 'Linear Regression', 'Uncertainty Analysis', 'Data Visualization', 'Literature Review', 'Technical Writing'],
+    category: 'research',
+    image: '/projects/peristaltic-pump/setup-labeled.jpg',
+    duration: '3 months',
+    highlights: [
+      'Measured a 37.9% drop in glycerol flow after 12 days, compared with 5% to 7% for water and the 50% mix',
+      'Completed 62 pump runs: 29 across Day 0 and Day 12, plus 33 follow-up tests',
+      'Found that an unused pump with a new tube moved 54% more water and 69% more olive oil than the used pump',
+      'Showed that a model where every fluid loses the same fraction of flow does not fit glycerol, which fell about 11 mL/min further than it predicts',
+      'Presented the results and co-authored an 8-page final paper'
+    ],
+    learnings: [
+      'Calibrate with the fluid you will actually pump, and check it again over time. A water calibration would have badly overestimated glycerol flow.',
+      'A small p-value shows that a difference is real, not what caused it. Our design could not separate tube wear from motor slowdown or setup changes, so we listed each possible cause with a test for it.',
+      'Do not drop an outlier just because it looks wrong. One water run was borderline (it passed the Grubbs test but not Chauvenet\'s criterion), so we kept it and reported the result both ways.',
+      'Fitting a slope is more robust than using start and end readings, because a constant timing or taring error shifts the line without changing the flow rate.',
+      'Measure the variable that separates your hypotheses. Filming the rotor to get pump speed would have told us whether the motor slowed down or the tube moved less fluid per turn.',
+      'Plans have to adapt. Our planned outlet back-pressure tests became inlet-tip tests, which only changed the pressure by about 1 kPa, so the back-pressure question is still open.'
+    ],
+    figures: [
+      {
+        src: '/projects/peristaltic-pump/flow-rate-day0-vs-day12.png',
+        caption: 'Every fluid flowed more slowly after 12 days, and glycerol dropped the most. Each dot is one 60-second run (4 to 6 per condition).'
+      },
+      {
+        src: '/projects/peristaltic-pump/volume-vs-time.png',
+        caption: 'Flow stayed steady within each run, so the drop is a lower overall rate rather than the pump fading partway through. Solid lines are Day 0 and dashed lines are Day 12.'
+      },
+      {
+        src: '/projects/peristaltic-pump/used-vs-unused-pump.png',
+        caption: 'An unused pump with a new tube moved 54% more water and 69% more olive oil than our used pump. These runs used a different scale, so they are only compared with each other.'
+      },
+      {
+        src: '/projects/peristaltic-pump/example-run-fit.png',
+        caption: 'Each flow rate is the slope of balance mass against time. The first 5 seconds are left out to reduce the effect of the pump starting up.'
+      }
+    ],
+    images: [
+      '/projects/peristaltic-pump/setup-labeled.jpg',
+      '/projects/peristaltic-pump/setup-running.jpg',
+      '/projects/peristaltic-pump/pump-3d-printed-mount.jpg',
+      '/projects/peristaltic-pump/lab-bench.jpg'
+    ],
+    videos: [
+      '/projects/peristaltic-pump/water-run.mp4',
+      '/projects/peristaltic-pump/glycerol-run.mp4',
+      '/projects/peristaltic-pump/olive-oil-used-pump.mp4',
+      '/projects/peristaltic-pump/olive-oil-unused-pump.mp4'
+    ],
+    pdfs: [
+      '/projects/peristaltic-pump/final-paper.pdf'
+    ],
+    captions: {
+      '/projects/peristaltic-pump/setup-labeled.jpg': 'Labeled test setup',
+      '/projects/peristaltic-pump/setup-running.jpg': 'Reading mass on the balance',
+      '/projects/peristaltic-pump/pump-3d-printed-mount.jpg': 'Pump in its 3D-printed mount',
+      '/projects/peristaltic-pump/lab-bench.jpg': 'Lab bench',
+      '/projects/peristaltic-pump/water-run.mp4': 'Water, Day 12 (20 s clip)',
+      '/projects/peristaltic-pump/glycerol-run.mp4': 'Glycerol, Day 12 (20 s clip)',
+      '/projects/peristaltic-pump/olive-oil-used-pump.mp4': 'Olive oil, used pump (20 s clip)',
+      '/projects/peristaltic-pump/olive-oil-unused-pump.mp4': 'Olive oil, unused pump (20 s clip)'
+    }
+  },
+  {
+    id: '13',
+    title: 'Phased-Array Focused Ultrasound Device',
+    description: 'Ongoing Neurotech@Berkeley project to build a low-cost focused ultrasound platform for non-invasive neuromodulation research.',
+    detailedDescription: 'This project is in progress, and I will add a fuller update as the work develops.\n\nTranscranial focused ultrasound (tFUS) uses sound waves to reach deep areas of the brain without surgery. Most existing devices are expensive or closed source, so our team in the Devices Division of Neurotech@Berkeley is developing a low-cost, scalable version, testing each part as we go.\n\n• So far: we built an early prototype that uses a 3D printer to move an ultrasonic microphone and map the sound field of a single transducer. We have also chosen higher-frequency transducers and built an acrylic water tank for testing them.\n\n• Next: validate a four-channel system, finish the circuit board, and test the transducers in water.',
+    technologies: ['Ultrasound', 'FPGA', 'Python', 'PCB Design', '3D Printer Gantry', 'Test & Validation'],
+    category: 'research',
+    image: '/projects/focused-ultrasound/validation-setup.jpg',
+    duration: 'In progress',
+    highlights: [
+      'Built a low-cost prototype that maps an ultrasound field using a 3D printer and microphone',
+      'Built a water tank test setup for the next round of transducer testing',
+      'Created a research poster on the design and early validation work'
+    ],
+    images: [
+      '/projects/focused-ultrasound/validation-setup.jpg',
+      '/projects/focused-ultrasound/low-fidelity-prototype.jpg',
+      '/projects/focused-ultrasound/transducers.jpg'
+    ],
+    captions: {
+      '/projects/focused-ultrasound/validation-setup.jpg': 'Water tank test setup',
+      '/projects/focused-ultrasound/low-fidelity-prototype.jpg': 'Early sound-mapping prototype',
+      '/projects/focused-ultrasound/transducers.jpg': 'Ultrasound transducers'
+    }
   }
 ];
 
@@ -287,9 +433,24 @@ export const solderingProjects: Project[] = [];
 
 export const experience: Experience[] = [
   {
+    id: '5',
+    company: 'iRhythm Technologies',
+    position: 'Mechanical Engineer Co-op',
+    employmentType: 'Full-time',
+    duration: 'Jan 2027 - Present',
+    location: 'San Francisco, CA',
+    description: [
+      'Design parts and fixtures in SolidWorks and build them with rapid methods like 3D printing, helping the Product Development team turn early wearable cardiac technology concepts into testable prototypes.',
+      'Draft technical drawings, specifications, and test protocols that support regulatory compliance, manufacturing handoffs, and root cause failure analysis.',
+      'Collaborate with electrical, systems, quality, and manufacturing engineers on sensor integration and verification.'
+    ],
+    technologies: ['SolidWorks', 'CAD', '3D Printing', 'Rapid Prototyping', 'Technical Drawings', 'Test Protocols', 'Medical Devices']
+  },
+  {
     id: '1',
     company: 'Edulis Labs',
     position: 'Rapid Prototyping Mechanical Engineer',
+    employmentType: 'Part-time',
     duration: 'Aug 2026 - Present',
     location: 'San Francisco, CA',
     description: [
@@ -303,6 +464,7 @@ export const experience: Experience[] = [
     id: '2',
     company: 'iRhythm Technologies',
     position: 'Tools & Fixtures System Mechanical Engineer',
+    employmentType: 'Full-time',
     duration: 'Jan 2026 - Aug 2026',
     location: 'San Francisco, CA',
     description: [
@@ -316,6 +478,7 @@ export const experience: Experience[] = [
     id: '3',
     company: 'Tsao Lab: NeuroVision',
     position: 'Mechanical Design Engineer',
+    employmentType: 'Part-time',
     duration: 'Aug 2025 - Dec 2025',
     location: 'Berkeley, CA',
     description: [
@@ -329,6 +492,7 @@ export const experience: Experience[] = [
     id: '4',
     company: 'Advanced Manufacturing Solutions',
     position: 'Taiwan Semiconductor Manufacturing Company ( TSMC ): Epitaxy Equipement Engineer Intern',
+    employmentType: 'Full-time',
     duration: 'May 2025 - Aug 2025',
     location: 'Phoenix, AZ',
     description: [
@@ -384,7 +548,7 @@ export const skills: Skill[] = [
     ]
   },
   {
-    category: 'Analysis & Simulation',
+    category: 'Validation & Analysis',
     items: [
       { name: 'ANSYS (Mechanical, Fluent, CFX)', logo: '/logos/ansys.svg', level: 95 },
       { name: 'SolidWorks FEA', logo: '/logos/solidworks-fea.svg', level: 90 },

@@ -34,6 +34,11 @@ export default function Experience() {
                           <div className="flex items-center text-blue-600 font-medium text-sm mb-1">
                             <Briefcase className="w-3.5 h-3.5 mr-1.5" />
                             {exp.company}
+                            {exp.employmentType && (
+                              <span className="ml-2 px-2 py-0.5 bg-white border border-blue-200 text-blue-800 text-xs rounded-full">
+                                {exp.employmentType}
+                              </span>
+                            )}
                           </div>
                         </div>
                         <div className="flex flex-col md:items-end space-y-0.5">

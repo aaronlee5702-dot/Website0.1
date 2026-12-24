@@ -12,7 +12,7 @@ export default function Skills() {
 
   const categoryIcons = {
     'CAD/Design Software': <Cog className="w-6 h-6" />,
-    'Analysis & Simulation': <BarChart3 className="w-6 h-6" />,
+    'Validation & Analysis': <BarChart3 className="w-6 h-6" />,
     'Controls & Automation': <SlidersHorizontal className="w-6 h-6" />,
     'Manufacturing & Processes': <Wrench className="w-6 h-6" />,
     'Biotech & Medtech': <HeartPulse className="w-6 h-6" />,
@@ -22,7 +22,7 @@ export default function Skills() {
 
   const categoryColors = {
     'CAD/Design Software': 'from-blue-500 to-blue-600',
-    'Analysis & Simulation': 'from-green-500 to-green-600',
+    'Validation & Analysis': 'from-green-500 to-green-600',
     'Controls & Automation': 'from-purple-500 to-purple-600',
     'Manufacturing & Processes': 'from-green-700 to-green-800',
     'Biotech & Medtech': 'from-blue-700 to-blue-800',
@@ -33,7 +33,7 @@ export default function Skills() {
   // Map each industry/sector to two closely related projects (by project id)
   const categoryProjects: Record<string, string[]> = {
     'CAD/Design Software': ['1', '6'],
-    'Analysis & Simulation': ['4', '2'],
+    'Validation & Analysis': ['13', '12'],
     'Controls & Automation': ['1', '7'],
     'Manufacturing & Processes': ['3', '6'],
     'Biotech & Medtech': ['10', '2'],
@@ -222,8 +222,8 @@ export default function Skills() {
                 </div>
               )}
 
-              {/* Certifications in progress for Analysis & Simulation */}
-              {skills[activeCategory].category === 'Analysis & Simulation' && (
+              {/* Certifications in progress for Validation & Analysis */}
+              {skills[activeCategory].category === 'Validation & Analysis' && (
                 <div className="mt-8 pt-6 border-t border-gray-200">
                   <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
                     Certifications

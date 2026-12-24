@@ -47,7 +47,7 @@ A modern, responsive portfolio website built with Next.js 15, TypeScript, and Ta
 ### 5. Technical Skills
 - Interactive skills showcase organized by categories:
   - CAD/Design Software (SolidWorks, AutoCAD, CATIA)
-  - Analysis & Simulation (ANSYS, COMSOL, MATLAB)
+  - Validation & Analysis (ANSYS, COMSOL, MATLAB)
   - Programming & Automation (Python, C++, LabVIEW)
   - Manufacturing & Processes
   - Engineering Fundamentals

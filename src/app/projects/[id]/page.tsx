@@ -100,6 +100,24 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             </p>
           </div>
 
+          {/* Featured Demo Video */}
+          {project.demo && (
+            <figure className="mb-8">
+              <video
+                src={project.demo.src}
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full rounded-lg shadow-md bg-gray-900"
+              >
+                Your browser does not support the video tag.
+              </video>
+              <figcaption className="mt-3 text-sm text-gray-600 leading-relaxed">{project.demo.caption}</figcaption>
+            </figure>
+          )}
+
           {/* Description */}
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Description</h2>
@@ -136,6 +154,51 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </div>
 
+          {/* What I Learned */}
+          {project.learnings && project.learnings.length > 0 && (
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">What I Learned</h2>
+              <div className="space-y-3">
+                {project.learnings.map((learning, index) => (
+                  <div key={index} className="flex items-start">
+                    <div className="w-2 h-2 bg-blue-600 rounded-full mr-4 mt-2 flex-shrink-0"></div>
+                    <p className="text-gray-700 leading-relaxed">{learning}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Figures */}
+          {project.figures && project.figures.length > 0 && (
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">{project.figuresTitle ?? 'Results'}</h2>
+              <div className="space-y-8">
+                {project.figures.map((figure) => (
+                  <figure key={figure.src}>
+                    {/\.(mp4|mov)$/i.test(figure.src) ? (
+                      <video
+                        src={figure.src}
+                        controls
+                        preload="metadata"
+                        className="w-full rounded-lg bg-gray-900"
+                      >
+                        Your browser does not support the video tag.
+                      </video>
+                    ) : (
+                      <img
+                        src={figure.src}
+                        alt={figure.caption}
+                        className="w-full rounded-lg border border-gray-200"
+                      />
+                    )}
+                    <figcaption className="mt-3 text-sm text-gray-600 leading-relaxed">{figure.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Project Images & Videos */}
           {((project.images && project.images.length > 0) || (project.videos && project.videos.length > 0) || (project.pdfs && project.pdfs.length > 0)) && (
             <div className="mb-8">
@@ -159,9 +222,14 @@ export default function ProjectPage({ params }: ProjectPageProps) {
                     >
                       <img
                         src={image}
-                        alt={`${project.title} - Image ${index + 1}`}
+                        alt={project.captions?.[image] ?? `${project.title} - Image ${index + 1}`}
                         className="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
                       />
+                      {project.captions?.[image] && (
+                        <span className="absolute top-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded pointer-events-none">
+                          {project.captions[image]}
+                        </span>
+                      )}
                     </div>
                   );
                 })}
@@ -179,6 +247,11 @@ export default function ProjectPage({ params }: ProjectPageProps) {
                     >
                       Your browser does not support the video tag.
                     </video>
+                    {project.captions?.[video] && (
+                      <span className="absolute top-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded pointer-events-none">
+                        {project.captions[video]}
+                      </span>
+                    )}
                   </div>
                 ))}
                 {/* PDFs */}
